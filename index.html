@@ -40,10 +40,11 @@ div.caja{display:grid;place-items:center}.caja div{width:76%;aspect-ratio:1/1;ba
 .pr{display:block;margin-top:4px;font-size:17px;font-weight:600}.p.no .pr{color:var(--mute)}
 .p.no .tx b{color:var(--mute)}
 .vac{color:var(--mute);padding:40px 0}
-#adm a,#adm button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer}#adm[hidden]{display:none}
+#adm{background:var(--bg3);font-size:14px}#adm .w{display:flex;justify-content:space-between;gap:12px}#adm a{font-weight:600}#adm a,#adm button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer}#adm[hidden]{display:none}
 footer{color:var(--mute);font-size:14px;padding-block:36px 48px}
 @media(max-width:400px){.gr{grid-template-columns:1fr 1fr;gap:18px 12px}.wa{font-size:13.5px;padding:0 2px}}
 </style></head><body>
+<div id="adm" hidden><div class="w"><a target="_blank" rel="noopener">Administrar</a><button type="button">Ocultar en este dispositivo</button></div></div>
 <div class="w top"><div><h1>Dei Perfumes</h1><p>Símiles en extracto, al 30% de esencia, en 60 ml</p></div>
 <div class="ctas"><a class="cta" id="wa" href="https://wa.me/5491159743146" target="_blank" rel="noopener">Pedir por WhatsApp</a><a class="cta sec2" href="https://www.instagram.com/dei.perfumes/" target="_blank" rel="noopener">Instagram</a></div></div>
 <section class="w promo" aria-labelledby="combo"><h2 id="combo">Armá tu combo · 60 ml</h2>
@@ -53,7 +54,7 @@ footer{color:var(--mute);font-size:14px;padding-block:36px 48px}
 <div class="seg" id="sec"><button type="button" data-s="" class="on">Todas</button><button type="button" data-s="M">Masc. y unisex</button><button type="button" data-s="F">Femeninas</button></div>
 <label class="chk"><input type="checkbox" id="solo">Solo disponibles</label></div></div>
 <main class="w" id="lista"><p class="vac">Cargando las fragancias…</p></main>
-<footer class="w">Las agotadas se pueden encargar por WhatsApp o por Instagram: @dei.perfumes<br>Las marcas nombradas son de sus dueños y se usan solo como referencia del aroma.<span id="adm" hidden><br><a target="_blank" rel="noopener">Administrar</a> · <button type="button">Ocultar en este dispositivo</button></span></footer>
+<footer class="w">Las agotadas se pueden encargar por WhatsApp o por Instagram: @dei.perfumes<br>Las marcas nombradas son de sus dueños y se usan solo como referencia del aroma.</footer>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -94,7 +95,7 @@ async function traer(){
   const K='dei-adm',m=location.hash.match(/^#adm=([\w-]{40,120})$/);let id='';
   try{if(m)localStorage.setItem(K,m[1]);id=localStorage.getItem(K)||''}catch(e){id=m?m[1]:''}
   if(m)history.replaceState(null,'',location.pathname);
-  if(/^[\w-]{40,120}$/.test(id)){$('#adm a').href='https://script.google.com/macros/s/'+id+'/exec';$('#adm').hidden=false;if(m)$('#adm').scrollIntoView()}
+  if(/^[\w-]{40,120}$/.test(id)){$('#adm a').href='https://script.google.com/macros/s/'+id+'/exec';$('#adm').hidden=false}
   $('#adm button').addEventListener('click',()=>{try{localStorage.removeItem(K)}catch(e){}$('#adm').hidden=true});
 }
 traer();
