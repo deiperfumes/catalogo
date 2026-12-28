@@ -61,6 +61,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plano=s=>[...String(s).toLowerCase().normalize('NFD')].filter(c=>{const n=c.charCodeAt(0);return n<768||n>879}).join('');
 let CAT=[],secc='';
+// Nombres corregidos que mandan sobre los de la planilla
+const NOMBRES={'f-valentino-donna':'Donna Born in Roma'};
 // Precio por unidad: es el mismo para todas, se cambia acá
 const PRECIO='$20.000';
 // Chat de WhatsApp con el mensaje ya escrito
@@ -87,7 +89,7 @@ $('#sec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 // El stock sale de la planilla de Google; sin cookies, para que abra igual con varias cuentas
 async function traer(){
-  try{const r=await fetch('https://script.google.com/macros/s/AKfycbyB7hWP-ogQX0b11KVktLH1CfnlNwVjab1nybRVAlDAGPrT74VRnZ9TysNImjRc97xH/exec?datos=1',{credentials:'omit'});if(!r.ok)throw 0;const x=await r.json(),antes=JSON.stringify(CAT);CAT=x;if(JSON.stringify(x)!==antes)verCat()}
+  try{const r=await fetch('https://script.google.com/macros/s/AKfycbyB7hWP-ogQX0b11KVktLH1CfnlNwVjab1nybRVAlDAGPrT74VRnZ9TysNImjRc97xH/exec?datos=1',{credentials:'omit'});if(!r.ok)throw 0;const x=(await r.json()).map(f=>NOMBRES[f.id]?{...f,n:NOMBRES[f.id]}:f),antes=JSON.stringify(CAT);CAT=x;if(JSON.stringify(x)!==antes)verCat()}
   catch(e){if(!CAT.length)$('#lista').innerHTML='<p class="vac">No se pudo cargar el catálogo. Probá de nuevo en un rato.</p>'}
 }
 // Acceso de quien administra: se activa una vez por dispositivo con un link propio. La protección real es la cuenta de Google.
