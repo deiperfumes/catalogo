@@ -13,6 +13,8 @@ h1{font-size:clamp(36px,8vw,52px)}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;padding-block:44px 28px}
 .top p{margin:8px 0 0;color:var(--mute)}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ac);color:#0a0a0a;font-weight:500;text-decoration:none}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}.cta.sec2{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #6b6b6b}
+.wa{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;padding:0 6px;border:1px solid #6b6b6b;border-radius:10px;color:var(--ink);font-size:14px;font-weight:500;text-align:center;text-decoration:none}.wa:hover{background:var(--ink);color:var(--bg)}.p.no .wa{color:var(--mute);border-color:var(--line)}
 .fil{position:sticky;top:0;z-index:3;background:var(--bg);border-block:1px solid var(--line)}
 .fil .w{display:flex;flex-wrap:wrap;gap:10px;padding-block:12px;align-items:center}
 input{font:inherit;font-size:16px;width:100%;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink)}
@@ -36,20 +38,25 @@ div.caja{display:grid;place-items:center}.caja div{width:76%;aspect-ratio:1/1;ba
 .p.no .tx b{color:var(--mute)}
 .vac{color:var(--mute);padding:40px 0}
 footer{color:var(--mute);font-size:14px;padding-block:36px 48px}
+@media(max-width:400px){.gr{grid-template-columns:1fr 1fr;gap:18px 12px}.wa{font-size:13.5px;padding:0 2px}}
 </style></head><body>
 <div class="w top"><div><h1>Dei Perfumes</h1><p>Símiles en extracto, al 30% de esencia, en 60 ml</p></div>
-<a class="cta" href="https://www.instagram.com/dei.perfumes/" target="_blank" rel="noopener">Pedir por Instagram</a></div>
+<div class="ctas"><a class="cta" id="wa" href="https://wa.me/5491159743146" target="_blank" rel="noopener">Pedir por WhatsApp</a><a class="cta sec2" href="https://www.instagram.com/dei.perfumes/" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="fil"><div class="w"><input type="search" id="q" placeholder="Buscar fragancia o marca" aria-label="Buscar fragancia o marca" autocomplete="off">
 <div class="seg" id="sec"><button type="button" data-s="" class="on">Todas</button><button type="button" data-s="M">Masc. y unisex</button><button type="button" data-s="F">Femeninas</button></div>
 <label class="chk"><input type="checkbox" id="solo">Solo disponibles</label></div></div>
 <main class="w" id="lista"><p class="vac">Cargando las fragancias…</p></main>
-<footer class="w">Las agotadas se pueden encargar por Instagram: @dei.perfumes<br>Las marcas nombradas son de sus dueños y se usan solo como referencia del aroma.</footer>
+<footer class="w">Las agotadas se pueden encargar por WhatsApp o por Instagram: @dei.perfumes<br>Las marcas nombradas son de sus dueños y se usan solo como referencia del aroma.</footer>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plano=s=>[...String(s).toLowerCase().normalize('NFD')].filter(c=>{const n=c.charCodeAt(0);return n<768||n>879}).join('');
 let CAT=[],secc='';
+// Chat de WhatsApp con el mensaje ya escrito
+const wa=t=>'https://wa.me/5491159743146?text='+encodeURIComponent(t);
+const pedido=f=>{const n=f.n+(f.m&&f.m!==f.n?' de '+f.m:'')+(f.s==='F'?' (femenino)':'');return wa(f.d>0?'¡Hola! Quiero pedir '+n+', 60 ml, del catálogo.':'¡Hola! Vi en el catálogo que '+n+', 60 ml, está agotado. ¿Lo puedo encargar?')};
+$('#wa').href=wa('¡Hola! Vi el catálogo y quiero hacer un pedido.');
 // Imagen de cada caja, por ID de fragancia
 const FOTOS=new Proxy({},{get:(_,id)=>'img/'+encodeURIComponent(id)+'.jpg'});
 const CAJAS={negro:'#0b0b0b',blanco:'#f1f0ee',azul:'#1558d6',fucsia:'#8a0f66',rosa:'#eda3bd'};
@@ -61,7 +68,7 @@ function verCat(){
   const L=CAT.map((f,i)=>[f,i]).filter(([f])=>(!secc||f.s===secc)&&(!solo||f.d>0)&&t.every(w=>plano(f.n+' '+f.m).includes(w)));
   $('#lista').innerHTML=[['M','Masculinos y unisex'],['F','Femeninos']].map(([s,tit])=>{
     const x=L.filter(([f])=>f.s===s);if(!x.length)return'';
-    return'<div class="sec"><h2>'+tit+'</h2><span>'+x.filter(([f])=>f.d>0).length+' disponibles</span></div><div class="gr">'+x.map(([f,i])=>'<article class="p'+(f.d>0?'':' no')+'"><div class="pic">'+(f.foto||FOTOS[f.id]?'<img class="ft" loading="lazy" data-i="'+i+'" src="'+esc(f.foto||FOTOS[f.id])+'" alt="Caja de '+esc(f.n)+'">':caja(f))+'<span class="tag">'+(f.d>0?'Disponible':'Agotado')+'</span></div><div class="tx"><small>'+esc(f.m||'Dei Perfumes')+'</small><b>'+esc(f.n)+'</b></div></article>').join('')+'</div>'}).join('')||'<p class="vac">No hay fragancias con esa búsqueda.</p>';
+    return'<div class="sec"><h2>'+tit+'</h2><span>'+x.filter(([f])=>f.d>0).length+' disponibles</span></div><div class="gr">'+x.map(([f,i])=>'<article class="p'+(f.d>0?'':' no')+'"><div class="pic">'+(f.foto||FOTOS[f.id]?'<img class="ft" loading="lazy" data-i="'+i+'" src="'+esc(f.foto||FOTOS[f.id])+'" alt="Caja de '+esc(f.n)+'">':caja(f))+'<span class="tag">'+(f.d>0?'Disponible':'Agotado')+'</span></div><div class="tx"><small>'+esc(f.m||'Dei Perfumes')+'</small><b>'+esc(f.n)+'</b></div><a class="wa" href="'+esc(pedido(f))+'" target="_blank" rel="noopener" aria-label="'+(f.d>0?'Pedir ':'Encargar ')+esc(f.n)+' por WhatsApp">'+(f.d>0?'Pedir por WhatsApp':'Encargar')+'</a></article>').join('')+'</div>'}).join('')||'<p class="vac">No hay fragancias con esa búsqueda.</p>';
 }
 // Si una foto no carga, muestra la caja dibujada
 $('#lista').addEventListener('error',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i)e.target.outerHTML=caja(CAT[i])},true);
