@@ -45,7 +45,7 @@ div.caja{display:grid;place-items:center}.caja div{width:76%;aspect-ratio:1/1;ba
 #fi{width:min(980px,100%);max-width:none;max-height:none;height:auto;margin:auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink)}#fi::backdrop{background:#000c}
 #fi:focus{outline:none}.fx{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0}.fx button{width:46px;height:46px;margin:10px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:24px;line-height:1;cursor:pointer}
 .fh{padding:24px 76px 14px 28px}.fh h2{font-size:clamp(26px,6.6vw,36px);line-height:1.15}.fh h2 i{font:400 17px/1.2 "Instrument Sans",system-ui,sans-serif;color:#8fb4e8;white-space:nowrap}.fp{margin-top:6px;font-size:20px;font-weight:600}.fp span{margin-left:10px;color:var(--mute);font-size:15px;font-weight:400}
-.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding:0 28px}.fm{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding:0 28px}.fm{display:block;width:100%;background:#1a1a1c center/cover;aspect-ratio:1;object-fit:cover;border-radius:14px}
 .fg h3{margin:0 0 12px;text-align:center;font:500 15px/1.2 "Instrument Sans",system-ui,sans-serif}.ac div{padding:4px 6px;border-radius:0 0 8px 0;font-size:14px;line-height:24px;font-weight:600;text-align:center;white-space:nowrap}
 .bl{margin:20px 28px 0;border:1px solid var(--line);border-radius:14px;background:#1a1a1c;overflow:hidden}.bl h3{display:flex;gap:8px;align-items:center;margin:0;padding:11px 16px;border-bottom:1px solid var(--line);font:600 14px/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}.bl h3 svg{width:18px;height:18px;fill:none;stroke:#f0a91c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bl p,.bl ul{margin:0;padding:14px 16px}
 .us{display:grid;grid-template-columns:repeat(7,1fr);gap:14px 8px;padding:16px 12px}.us div{text-align:center;font-size:14px}.us svg{display:block;width:34px;height:34px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.us i{display:block;height:8px;margin:7px 8px 5px;border-radius:8px;background:#45454a;overflow:hidden}.us i b{display:block;height:100%;border-radius:8px}.us small{color:var(--mute);font-size:13px}.us .ba{color:#8d8a86}.us .ba small{color:#a5a19c}
@@ -103,7 +103,7 @@ const nivel=(t,N)=>'<h4>'+t+'</h4><div>'+N.map(([n,c])=>'<span><i style="backgro
 const claro=h=>{const n=parseInt(h.slice(1),16);return(n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11>140};
 function abrir(id){const f=CAT.find(x=>x.id===id),x=FICHAS[id],d=$('#fi');if(!f||!x)return;
   d.innerHTML='<div class="fx"><button type="button" aria-label="Cerrar">×</button></div><div class="fh"><h2 id="fn">'+esc(f.n)+' '+esc(f.m)+' <i>'+esc(x.para)+'</i></h2><div class="fp">'+PRECIO+'<span>60 ml · '+(f.d>0?'Disponible':'Agotado')+'</span></div></div>'
-  +'<div class="fg"><img class="fm" src="g/'+encodeURIComponent(id)+'.jpg" alt="Caja de '+esc(f.n)+'"><div><h3>acordes principales</h3><div class="ac">'+x.acordes.map(([n,v,c])=>'<div style="width:'+Math.max(v,44)+'%;background:'+c+';color:'+(claro(c)?'#111':'#fff')+'">'+esc(n)+'</div>').join('')+'</div></div></div>'
+  +'<div class="fg"><img class="fm" style="background-image:url(img/'+encodeURIComponent(id)+'.jpg)" src="g/'+encodeURIComponent(id)+'.jpg" alt="Caja de '+esc(f.n)+'"><div><h3>acordes principales</h3><div class="ac">'+x.acordes.map(([n,v,c])=>'<div style="width:'+Math.max(v,44)+'%;background:'+c+';color:'+(claro(c)?'#111':'#fff')+'">'+esc(n)+'</div>').join('')+'</div></div></div>'
   +'<section class="bl"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg>Cuándo usarlo</h3>'+usos(x.cuando)+'</section>'
   +'<section class="bl"><h3>Cómo es</h3><p>'+esc(x.texto)+'</p><ul class="cu" style="padding-top:0"><li><b>Ideal:</b> '+esc(x.ideal)+'</li><li><b>Consejo:</b> '+esc(x.consejo)+'</li><li><b>Intensidad:</b> '+esc(x.intensidad)+'</li></ul></section>'
   +'<section class="bl"><h3>Pirámide del perfume</h3><div class="py">'+nivel('Notas de salida',x.salida)+nivel('Corazón',x.corazon)+nivel('Base',x.fondo)+'</div></section><div class="fw"><a class="cta" href="'+esc(pedido(f))+'" target="_blank" rel="noopener">'+(f.d>0?'Pedir por WhatsApp':'Encargar por WhatsApp')+'</a></div>';
@@ -116,6 +116,9 @@ $('#fi').addEventListener('cancel',e=>{e.preventDefault();cerrar()});
 $('#fi').addEventListener('close',()=>{desde=false;document.documentElement.style.overflow=''});
 $('#lista').addEventListener('click',e=>{const b=e.target.closest('.ver');if(b){desde=true;location.hash='p='+b.dataset.f}});
 addEventListener('hashchange',ver);
+// La imagen grande empieza a bajar apenas se apoya el dedo o el mouse; mientras tanto se ve la chica
+const pre=e=>{const b=e.target.closest&&e.target.closest('.ver');if(b)new Image().src='g/'+encodeURIComponent(b.dataset.f)+'.jpg'};
+$('#lista').addEventListener('pointerover',pre);$('#lista').addEventListener('pointerdown',pre);
 // Si una foto no carga, muestra la caja dibujada
 $('#lista').addEventListener('error',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i)e.target.outerHTML=caja(CAT[i])},true);
 $('#q').addEventListener('input',verCat);$('#solo').addEventListener('change',verCat);
