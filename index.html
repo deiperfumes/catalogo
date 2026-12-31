@@ -84,7 +84,7 @@ const pedido=f=>{const n=f.n+(f.m&&f.m!==f.n?' de '+f.m:'')+(f.s==='F'?' (femeni
 $('#wa').href=wa('¡Hola! Vi el catálogo y quiero hacer un pedido.');
 // Imagen de cada caja, por ID de fragancia
 const FOTOS=new Proxy({},{get:(_,id)=>'img/'+encodeURIComponent(id)+'.jpg'});
-const CAJAS={negro:'#0b0b0b',blanco:'#f1f0ee',azul:'#1558d6',fucsia:'#8a0f66',rosa:'#eda3bd'};
+const CAJAS={negro:'#0b0b0b',blanco:'#f1f0ee',azul:'#1558d6',fucsia:'#8a0f66',rosa:'#eda3bd',dorado:'#c9a24a'};
 // Sin foto: caja dibujada con el color de la caja real y su etiqueta
 function caja(f){const c=CAJAS[plano(f.c||'').trim()]||CAJAS[f.s==='F'?'blanco':'negro'];
   return'<div class="caja" style="background:'+c+'"><div><b'+(f.n.length>17?' class="lg"':'')+'>'+esc(f.n)+'</b><i>símil</i></div></div>'}
