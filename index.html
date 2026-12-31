@@ -41,6 +41,17 @@ div.caja{display:grid;place-items:center}.caja div{width:76%;aspect-ratio:1/1;ba
 .p.no .tx b{color:var(--mute)}
 .vac{color:var(--mute);padding:40px 0}
 #adm{background:var(--bg3);font-size:14px}#adm .w{display:flex;justify-content:space-between;gap:12px}#adm a{font-weight:600}#adm a,#adm button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer}#adm[hidden]{display:none}
+.pic{border:0;width:100%;font:inherit;text-align:left}.ver{cursor:pointer}.mas{position:absolute;right:10px;bottom:10px;z-index:1;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#fi{width:min(980px,100%);max-width:none;max-height:none;height:auto;margin:auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink)}#fi::backdrop{background:#000c}
+#fi:focus{outline:none}.fx{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0}.fx button{width:46px;height:46px;margin:10px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.fh{padding:24px 76px 14px 28px}.fh h2{font-size:clamp(26px,6.6vw,36px);line-height:1.15}.fh h2 i{font:400 17px/1.2 "Instrument Sans",system-ui,sans-serif;color:#8fb4e8;white-space:nowrap}.fp{margin-top:6px;font-size:20px;font-weight:600}.fp span{margin-left:10px;color:var(--mute);font-size:15px;font-weight:400}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding:0 28px}.fm{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.fg h3{margin:0 0 12px;text-align:center;font:500 15px/1.2 "Instrument Sans",system-ui,sans-serif}.ac div{padding:4px 6px;border-radius:0 0 8px 0;font-size:14px;line-height:24px;font-weight:600;text-align:center;white-space:nowrap}
+.bl{margin:20px 28px 0;border:1px solid var(--line);border-radius:14px;background:#1a1a1c;overflow:hidden}.bl h3{display:flex;gap:8px;align-items:center;margin:0;padding:11px 16px;border-bottom:1px solid var(--line);font:600 14px/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}.bl h3 svg{width:18px;height:18px;fill:none;stroke:#f0a91c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bl p,.bl ul{margin:0;padding:14px 16px}
+.us{display:grid;grid-template-columns:repeat(7,1fr);gap:14px 8px;padding:16px 12px}.us div{text-align:center;font-size:14px}.us svg{display:block;width:34px;height:34px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.us i{display:block;height:8px;margin:7px 8px 5px;border-radius:8px;background:#45454a;overflow:hidden}.us i b{display:block;height:100%;border-radius:8px}.us small{color:var(--mute);font-size:13px}.us .ba{color:#8d8a86}.us .ba small{color:#a5a19c}
+.py{padding:8px 16px 18px;text-align:center}.py h4{display:flex;align-items:center;gap:12px;margin:14px 0 10px;color:var(--mute);font:500 13px/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}.py h4:before,.py h4:after{content:"";flex:1;height:1px;background:var(--line)}.py div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px}.py span{width:88px;font-size:14px;line-height:1.25}.py span i{display:block;width:46px;height:46px;margin:0 auto 6px;border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 -14px 18px #0004,inset 0 10px 14px #ffffff30}
+.cu{list-style:none;display:grid;gap:8px}.cu b{font-weight:600}.fw{position:sticky;bottom:0;margin-top:22px;padding:12px 28px;background:var(--bg);border-top:1px solid var(--line)}.fw .cta{width:100%;justify-content:center}
+@media(max-width:720px){#fi{margin:0;min-height:100%;border:0;border-radius:0}.fh{padding:18px 66px 12px 16px}.fg{grid-template-columns:1fr;gap:18px;padding:0 16px}.fm{aspect-ratio:1/.8}.ac div{padding:1px 6px;font-size:13.5px;line-height:23px}.bl{margin:16px 16px 0}.us{grid-template-columns:repeat(12,1fr);gap:16px 4px}.us div{grid-column:span 3}.us div:nth-child(n+5){grid-column:span 4}.fw{padding:10px 16px}}
 footer{color:var(--mute);font-size:14px;padding-block:36px 48px}
 @media(max-width:400px){.gr{grid-template-columns:1fr 1fr;gap:18px 12px}.wa{font-size:13.5px;padding:0 2px}}
 </style></head><body>
@@ -55,6 +66,8 @@ footer{color:var(--mute);font-size:14px;padding-block:36px 48px}
 <label class="chk"><input type="checkbox" id="solo">Solo disponibles</label></div></div>
 <main class="w" id="lista"><p class="vac">Cargando las fragancias…</p></main>
 <footer class="w">Las agotadas se pueden encargar por WhatsApp o por Instagram: @dei.perfumes<br>Las marcas nombradas son de sus dueños y se usan solo como referencia del aroma.</footer>
+<dialog id="fi" aria-labelledby="fn"></dialog>
+<script src="fichas.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -80,8 +93,29 @@ function verCat(){
   const L=CAT.map((f,i)=>[f,i]).filter(([f])=>(!secc||f.s===secc)&&(!solo||f.d>0)&&t.every(w=>plano(f.n+' '+f.m).includes(w)));
   $('#lista').innerHTML=[['M','Masculinos y unisex'],['F','Femeninos']].map(([s,tit])=>{
     const x=L.filter(([f])=>f.s===s);if(!x.length)return'';
-    return'<div class="sec"><h2>'+tit+'</h2><span>'+x.filter(([f])=>f.d>0).length+' disponibles</span></div><div class="gr">'+x.map(([f,i])=>'<article class="p'+(f.d>0?'':' no')+'"><div class="pic">'+(f.foto||FOTOS[f.id]?'<img class="ft" loading="lazy" data-i="'+i+'" src="'+esc(f.foto||FOTOS[f.id])+'" alt="Caja de '+esc(f.n)+'">':caja(f))+'<span class="tag">'+(f.d>0?'Disponible':'Agotado')+'</span></div><div class="tx"><small>'+esc(f.m||'Dei Perfumes')+'</small><b>'+esc(f.n)+'</b><span class="pr">'+PRECIO+'</span></div><a class="wa" href="'+esc(pedido(f))+'" target="_blank" rel="noopener" aria-label="'+(f.d>0?'Pedir ':'Encargar ')+esc(f.n)+' por WhatsApp">'+(f.d>0?'Pedir por WhatsApp':'Encargar')+'</a></article>').join('')+'</div>'}).join('')||'<p class="vac">No hay fragancias con esa búsqueda.</p>';
+    return'<div class="sec"><h2>'+tit+'</h2><span>'+x.filter(([f])=>f.d>0).length+' disponibles</span></div><div class="gr">'+x.map(([f,i])=>'<article class="p'+(f.d>0?'':' no')+'"><'+(FICHAS[f.id]?'button type="button" class="pic ver" data-f="'+esc(f.id)+'" aria-label="Ver '+esc(f.n)+' en grande"':'div class="pic"')+'>'+(f.foto||FOTOS[f.id]?'<img class="ft" loading="lazy" data-i="'+i+'" src="'+esc(f.foto||FOTOS[f.id])+'" alt="Caja de '+esc(f.n)+'">':caja(f))+'<span class="tag">'+(f.d>0?'Disponible':'Agotado')+'</span>'+(FICHAS[f.id]?'<span class="mas">Ver más</span></button>':'</div>')+'<div class="tx"><small>'+esc(f.m||'Dei Perfumes')+'</small><b>'+esc(f.n)+'</b><span class="pr">'+PRECIO+'</span></div><a class="wa" href="'+esc(pedido(f))+'" target="_blank" rel="noopener" aria-label="'+(f.d>0?'Pedir ':'Encargar ')+esc(f.n)+' por WhatsApp">'+(f.d>0?'Pedir por WhatsApp':'Encargar')+'</a></article>').join('')+'</div>'}).join('')||'<p class="vac">No hay fragancias con esa búsqueda.</p>';
 }
+// Ficha grande de cada perfume. Los datos están en fichas.js
+const IC={Invierno:'M12 2v20M4 7l16 10M20 7L4 17M9 3l3 3 3-3M9 21l3-3 3 3',Otoño:'M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19l8-8',Primavera:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9c-3-3-2-6 0-6s3 3 0 6M12 15c-3 3-2 6 0 6s3-3 0-6M9 12c-3-3-6-2-6 0s3 3 6 0M15 12c3-3 6-2 6 0s-3 3-6 0',Verano:'M12 3v18M12 21a2 2 0 0 0 4 0M3 13a9 9 0 0 1 18 0c-1.500-1.500-4.500-1.500-6 0-1.500-1.500-4.500-1.500-6 0-1.500-1.500-4.500-1.500-6 0z',Día:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5L20 20M20 4l-1.5 1.5M5.5 18.5L4 20',Tarde:'M7 17a5 5 0 0 1 10 0M2 17h20M5 21h14M12 3v5M9.500 5.500L12 8l2.500-2.500M4 10l1.500 1.500M20 10l-1.500 1.500',Noche:'M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z'};
+const COL=['#74cfe8','#95dd78','#f58c86','#f0b765','#f0a01c','#ef7f52','#86b0dc'],MOM=['Invierno','Primavera','Verano','Otoño','Día','Tarde','Noche'];
+const usos=V=>'<div class="us">'+MOM.map((n,i)=>'<div class="'+(V[i]<50?'ba':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'+n+'<i><b style="width:'+V[i]+'%;background:'+COL[i]+'"></b></i><small>'+(V[i]>=75?'Ideal':V[i]>=50?'Va bien':'Ocasional')+'</small></div>').join('')+'</div>';
+const nivel=(t,N)=>'<h4>'+t+'</h4><div>'+N.map(([n,c])=>'<span><i style="background:'+c+'"></i>'+esc(n)+'</span>').join('')+'</div>';
+const claro=h=>{const n=parseInt(h.slice(1),16);return(n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11>140};
+function abrir(id){const f=CAT.find(x=>x.id===id),x=FICHAS[id],d=$('#fi');if(!f||!x)return;
+  d.innerHTML='<div class="fx"><button type="button" aria-label="Cerrar">×</button></div><div class="fh"><h2 id="fn">'+esc(f.n)+' '+esc(f.m)+' <i>'+esc(x.para)+'</i></h2><div class="fp">'+PRECIO+'<span>60 ml · '+(f.d>0?'Disponible':'Agotado')+'</span></div></div>'
+  +'<div class="fg"><img class="fm" src="g/'+encodeURIComponent(id)+'.jpg" alt="Caja de '+esc(f.n)+'"><div><h3>acordes principales</h3><div class="ac">'+x.acordes.map(([n,v,c])=>'<div style="width:'+Math.max(v,44)+'%;background:'+c+';color:'+(claro(c)?'#111':'#fff')+'">'+esc(n)+'</div>').join('')+'</div></div></div>'
+  +'<section class="bl"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg>Cuándo usarlo</h3>'+usos(x.cuando)+'</section>'
+  +'<section class="bl"><h3>Cómo es</h3><p>'+esc(x.texto)+'</p><ul class="cu" style="padding-top:0"><li><b>Ideal:</b> '+esc(x.ideal)+'</li><li><b>Consejo:</b> '+esc(x.consejo)+'</li><li><b>Intensidad:</b> '+esc(x.intensidad)+'</li></ul></section>'
+  +'<section class="bl"><h3>Pirámide del perfume</h3><div class="py">'+nivel('Notas de salida',x.salida)+nivel('Corazón',x.corazon)+nivel('Base',x.fondo)+'</div></section><div class="fw"><a class="cta" href="'+esc(pedido(f))+'" target="_blank" rel="noopener">'+(f.d>0?'Pedir por WhatsApp':'Encargar por WhatsApp')+'</a></div>';
+  if(!d.open){d.showModal();document.documentElement.style.overflow='hidden'}d.scrollTop=0}
+// El botón "atrás" del celular cierra la ficha
+const ver=()=>{const m=location.hash.match(/^#p=([\w-]+)$/);if(m)abrir(m[1]);else if($('#fi').open)$('#fi').close()};
+let desde=false;const cerrar=()=>{if(desde)history.back();else{history.replaceState(null,'',location.pathname+location.search);$('#fi').close()}};
+$('#fi').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('.fx button'))cerrar()});
+$('#fi').addEventListener('cancel',e=>{e.preventDefault();cerrar()});
+$('#fi').addEventListener('close',()=>{desde=false;document.documentElement.style.overflow=''});
+$('#lista').addEventListener('click',e=>{const b=e.target.closest('.ver');if(b){desde=true;location.hash='p='+b.dataset.f}});
+addEventListener('hashchange',ver);
 // Si una foto no carga, muestra la caja dibujada
 $('#lista').addEventListener('error',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i)e.target.outerHTML=caja(CAT[i])},true);
 $('#q').addEventListener('input',verCat);$('#solo').addEventListener('change',verCat);
@@ -89,7 +123,7 @@ $('#sec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 // El stock sale de la planilla de Google; sin cookies, para que abra igual con varias cuentas
 async function traer(){
-  try{const r=await fetch('https://script.google.com/macros/s/AKfycbyB7hWP-ogQX0b11KVktLH1CfnlNwVjab1nybRVAlDAGPrT74VRnZ9TysNImjRc97xH/exec?datos=1',{credentials:'omit'});if(!r.ok)throw 0;const x=(await r.json()).map(f=>NOMBRES[f.id]?{...f,n:NOMBRES[f.id]}:f),antes=JSON.stringify(CAT);CAT=x;if(JSON.stringify(x)!==antes)verCat()}
+  try{const r=await fetch('https://script.google.com/macros/s/AKfycbyB7hWP-ogQX0b11KVktLH1CfnlNwVjab1nybRVAlDAGPrT74VRnZ9TysNImjRc97xH/exec?datos=1',{credentials:'omit'});if(!r.ok)throw 0;const x=(await r.json()).map(f=>NOMBRES[f.id]?{...f,n:NOMBRES[f.id]}:f),antes=JSON.stringify(CAT);CAT=x;if(JSON.stringify(x)!==antes){verCat();if(!$('#fi').open)ver()}}
   catch(e){if(!CAT.length)$('#lista').innerHTML='<p class="vac">No se pudo cargar el catálogo. Probá de nuevo en un rato.</p>'}
 }
 // Acceso de quien administra: se activa una vez por dispositivo con un link propio. La protección real es la cuenta de Google.
